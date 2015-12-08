@@ -64,6 +64,7 @@
     $ python manage.py sqlmigrate polls 0001
 此命令会生成model对应的数据库创建sql
 结果如下：
+
     BEGIN;
     CREATE TABLE `polls_choice` (`id` integer AUTO_INCREMENT NOT NULL PRIMARY KEY, `choice_text` varchar(200) NOT NULL, `votes` integer NOT NULL);
     CREATE TABLE `polls_question` (`id` integer AUTO_INCREMENT NOT NULL PRIMARY KEY, `question_text` varchar(200) NOT NULL, `pub_date` datetime(6) NOT NULL);
@@ -78,7 +79,9 @@
 在数据库中创建对应的表，django会自动执行上面生成的sql
 ###修改model的三个步骤
 Change your models (in models.py).
+
 Run python manage.py makemigrations to create migrations for those changes
+
 Run python manage.py migrate to apply those changes to the database.
 ###python shell 在当前项目进行测试
     $ python manage.py shell
