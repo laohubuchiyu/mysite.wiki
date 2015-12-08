@@ -28,8 +28,10 @@
 ##启动server
     $ python manage.py runserver
 默认启动方式 访问地址http://120.0.0.1:8000
+
     $ python manage.py runserver 8080
 指定端口号启动
+
     $ python manage.py runserver 0.0.0.0:8000
 指定ip启动（用户其它用户访问）
 ##创建模型
