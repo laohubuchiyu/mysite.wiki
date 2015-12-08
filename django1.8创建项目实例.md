@@ -1,4 +1,4 @@
-##创建django项目
+#创建django项目
     $ django-admin startproject mysite
 ##配置settings.py 
 ###配置mysql：
@@ -34,8 +34,8 @@
 
     $ python manage.py runserver 0.0.0.0:8000
 指定ip启动（用户其它用户访问）
-##创建模型
-###创建app
+#创建模型
+##创建app
     $ python manage.py startapp polls
 ###在models.py创建模型
     class Question(models.Model):
