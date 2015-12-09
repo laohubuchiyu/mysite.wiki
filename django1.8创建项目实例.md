@@ -107,6 +107,7 @@ polls/admin.py 添加
     admin.site.register(Question)
 ###自定义admin表单
 修改admin.py
+
     class QuestionAdmin(admin.ModelAdmin):
         fields = ['pub_date', 'question_text']
 
