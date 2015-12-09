@@ -88,7 +88,8 @@ Run python manage.py migrate to apply those changes to the database.
 #django admin(自带)
 ###创建超级管理员
     $ python manage.py createsuperuser
-###启动django
+
+启动django
     $ python manage.py runserver
 ###admin访问地址：http://127.0.0.1:8000/admin/
 ###配置admin显示中文
@@ -111,6 +112,7 @@ polls/admin.py 添加
 
     admin.site.register(Question, QuestionAdmin)
 或：
+
     class QuestionAdmin(admin.ModelAdmin):
         fieldsets = [
             ('问题内容', {'fields': ['question_text']}),
@@ -119,6 +121,7 @@ polls/admin.py 添加
 ###修改admin样例
 根目录创建templates文件夹
 修改settings.py 添加DIRS
+
     TEMPLATES = [
         {
             'BACKEND': 'django.template.backends.django.DjangoTemplates',
