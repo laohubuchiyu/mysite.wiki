@@ -89,9 +89,10 @@ Run python manage.py migrate to apply those changes to the database.
 ###创建超级管理员
     $ python manage.py createsuperuser
 
-启动django
+###启动django
     $ python manage.py runserver
-###admin访问地址：http://127.0.0.1:8000/admin/
+
+admin访问地址：http://127.0.0.1:8000/admin/
 ###配置admin显示中文
 修改settings.py LANGUAGE_CODE = ‘zh_CN'
 ###配置admin支持中文输入输出
