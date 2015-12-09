@@ -85,3 +85,52 @@ Run python manage.py makemigrations to create migrations for those changes
 Run python manage.py migrate to apply those changes to the database.
 ###python shell 在当前项目进行测试
     $ python manage.py shell
+#django admin(自带)
+###创建超级管理员
+    $ python manage.py createsuperuser
+###启动django
+    $ python manage.py runserver
+###admin访问地址：http://127.0.0.1:8000/admin/
+###配置admin显示中文
+修改settings.py LANGUAGE_CODE = ‘zh_CN'
+###配置admin支持中文输入输出
+在admin.py view.py添加如下代码：
+    # coding=utf-8
+    import sys
+
+    reload(sys)
+    sys.setdefaultencoding("utf-8")
+##将app添加到admin
+polls/admin.py 添加
+    admin.site.register(Question)
+###自定义admin表单
+修改admin.py
+    class QuestionAdmin(admin.ModelAdmin):
+        fields = ['pub_date', 'question_text']
+
+
+    admin.site.register(Question, QuestionAdmin)
+或：
+    class QuestionAdmin(admin.ModelAdmin):
+        fieldsets = [
+            ('问题内容', {'fields': ['question_text']}),
+            ('问题信息', {'fields': ['pub_date', 'question_num']}, ),
+        ]
+###修改admin样例
+根目录创建templates文件夹
+修改settings.py 添加DIRS
+    TEMPLATES = [
+        {
+            'BACKEND': 'django.template.backends.django.DjangoTemplates',
+            'DIRS': [os.path.join(BASE_DIR, 'templates')],
+            'APP_DIRS': True,
+            'OPTIONS': {
+                'context_processors': [
+                    'django.template.context_processors.debug',
+                    'django.template.context_processors.request',
+                    'django.contrib.auth.context_processors.auth',
+                    'django.contrib.messages.context_processors.messages',
+                ],
+            },
+        },
+    ]
